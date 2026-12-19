@@ -95,5 +95,3 @@ func TestUnknownTicket(t *testing.T) {
 		t.Errorf("Sell: got %v, want %v", err, ticket.ErrTicketNotFound)
 	}
 }
-
-func lintExample() {}
