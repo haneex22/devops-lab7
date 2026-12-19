@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package tickets.v1;
+
+option go_package = "example.com/ticket-service/api/ticket/v1;ticketv1";
+
+service TicketService {
+  rpc Create(CreateTicketRequest) returns (CreateTicketResponse);
+  rpc GetByID(GetTicketByIDRequest) returns (GetTicketByIDResponse);
+  rpc Sell(SellRequest) returns (SellResponse);
+}
+
+message Ticket {
+  string id = 1;
+  string event_name = 2;
+  string seat = 3;
+  double price = 4;
+  bool sold = 5;
+}
+
+message CreateTicketRequest {
+  string event_name = 1;
+  string seat = 2;
+  double price = 3;
+}
+
+message CreateTicketResponse {
+  string id = 1;
+}
+
+message GetTicketByIDRequest {
+  string id = 1;
+}
+
+message GetTicketByIDResponse {
+  Ticket ticket = 1;
+}
+
+message SellRequest {
+  string id = 1;
+}
+
+message SellResponse {}
